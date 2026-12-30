@@ -31,3 +31,42 @@ footer {
     margin: 0 0.2rem;
   }
 }
+
+#reading-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.5rem 0 0.25rem 1rem;
+
+  .track,
+  .bar {
+    height: 12px;
+    background-image:
+      conic-gradient(from 270deg at 1px 1px, var(--dot-color) 90deg, transparent 0),
+      conic-gradient(from 270deg at 1px 1px, var(--dot-color) 90deg, transparent 0);
+    background-position:
+      1px 1px,
+      3px 3px;
+    background-size: 4px 4px;
+  }
+
+  .track {
+    --dot-color: var(--text-muted-color);
+
+    flex: 1;
+  }
+
+  .bar {
+    --dot-color: var(--main-bg);
+
+    width: 0;
+    background-color: var(--heading-color);
+  }
+
+  .percent {
+    min-width: 4ch;
+    font-family: var(--bs-font-monospace);
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+}
